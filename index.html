@@ -1,12 +1,223 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta http-equiv="refresh" content="0; url=https://idiomark.org/">
-<link rel="canonical" href="https://idiomark.org/">
-<title>Idiomark has moved</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Idiomark — the personality format for AI</title>
+  <meta name="description" content="A portable .idiomark file capturing how a person speaks and thinks, so AI can sound like them and understand them.">
+  <link rel="icon" type="image/svg+xml" href="assets/idiomark-favicon-16.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <meta property="og:title" content="Idiomark — the personality format for AI">
+  <meta property="og:description" content="A portable .idiomark file capturing how a person speaks and thinks, so AI can sound like them and understand them.">
+  <meta property="og:url" content="https://idiomark.org">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://idiomark.org/og-image.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Idiomark — the personality format for AI">
+  <meta name="twitter:description" content="A portable .idiomark file capturing how a person speaks and thinks, so AI can sound like them and understand them.">
+  <meta name="twitter:image" content="https://idiomark.org/og-image.png">
 </head>
 <body>
-<p>This page has moved to <a href="https://idiomark.org/">idiomark.org</a>.</p>
+
+<header class="masthead reveal">
+  <a class="lockup" href="/" aria-label="Idiomark home">
+    <img src="assets/idiomark-lockup.svg" alt="Idiomark" width="244" height="55">
+  </a>
+  <nav class="mono">
+    <a href="#why">why</a>
+    <a href="#format">format</a>
+    <a href="#packages">packages</a>
+    <a href="#spec">spec</a>
+    <a href="https://docs.idiomark.org">docs&nbsp;↗</a>
+    <a href="https://github.com/idiomark/idiomark" class="nav-github">github&nbsp;↗</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- §0 hero -->
+  <section class="hero">
+    <div class="hero-text reveal">
+      <p class="kicker mono">file format · open · portable</p>
+      <h1>AI sounds like<br>everyone. It should<br>sound like <em>you</em>.</h1>
+      <p class="lede">A <code class="mono">.idiomark</code> file captures how a person speaks and
+        thinks — voice, tone, writing patterns, values, cognitive style — so AI systems
+        can sound like <em>that person</em> and understand them, instead of sounding generic.</p>
+      <div class="hero-actions">
+        <a class="btn btn-seal" href="https://github.com/idiomark/idiomark">Read the spec</a>
+        <a class="btn btn-ghost" href="#format">How it works</a>
+      </div>
+    </div>
+
+    <figure class="artifact reveal" aria-label="Example .idiomark file">
+      <div class="stamp mono" aria-hidden="true">open spec · v1</div>
+      <figcaption class="mono">fig.&nbsp;1 — jordan.idiomark</figcaption>
+      <pre class="mono"><span class="p">{</span>
+  <span class="k">"idiomark"</span><span class="p">:</span> <span class="v">"1.0.0"</span><span class="p">,</span>
+  <span class="k">"id"</span><span class="p">:</span> <span class="v">"idiomark_jordan"</span><span class="p">,</span>
+  <span class="k">"created"</span><span class="p">:</span> <span class="v">"2026-11-25T00:00:00Z"</span><span class="p">,</span>
+  <span class="k">"updated"</span><span class="p">:</span> <span class="v">"2026-11-25T00:00:00Z"</span><span class="p">,</span>
+  <span class="k">"metadata"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="k">"entity"</span><span class="p">:</span> <span class="p">{</span> <span class="k">"name"</span><span class="p">:</span> <span class="v">"Jordan"</span><span class="p">,</span> <span class="k">"type"</span><span class="p">:</span> <span class="v">"human"</span><span class="p">,</span>
+      <span class="k">"sources"</span><span class="p">:</span> <span class="p">[</span><span class="v">"github"</span><span class="p">,</span> <span class="v">"email"</span><span class="p">]</span> <span class="p">},</span>
+    <span class="k">"extraction"</span><span class="p">:</span> <span class="p">{</span> <span class="k">"date"</span><span class="p">:</span> <span class="v">"2026-11-25T00:00:00Z"</span><span class="p">,</span>
+      <span class="k">"sample_size"</span><span class="p">:</span> <span class="v">1200</span><span class="p">,</span>
+      <span class="k">"timeframe"</span><span class="p">:</span> <span class="p">{</span> <span class="k">"from"</span><span class="p">:</span> <span class="v">"2026-08-25T00:00:00Z"</span><span class="p">,</span>
+        <span class="k">"to"</span><span class="p">:</span> <span class="v">"2026-11-25T00:00:00Z"</span> <span class="p">}</span> <span class="p">}</span>
+  <span class="p">},</span>
+  <span class="k">"personality"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="k">"voice"</span><span class="p">:</span> <span class="p">{</span> <span class="k">"tone"</span><span class="p">:</span> <span class="p">{</span> <span class="k">"primary"</span><span class="p">:</span> <span class="v">"direct"</span><span class="p">,</span>
+      <span class="k">"secondary"</span><span class="p">:</span> <span class="v">"dry"</span><span class="p">,</span> <span class="k">"confidence"</span><span class="p">:</span> <span class="v">0.87</span> <span class="p">},</span>
+      <span class="k">"formality"</span><span class="p">:</span> <span class="v">0.25</span><span class="p">,</span> <span class="k">"humor"</span><span class="p">:</span> <span class="v">0.55</span><span class="p">,</span> <span class="k">"sarcasm"</span><span class="p">:</span> <span class="v">0.6</span><span class="p">,</span>
+      <span class="k">"enthusiasm"</span><span class="p">:</span> <span class="v">0.3</span><span class="p">,</span> <span class="k">"directness"</span><span class="p">:</span> <span class="v">0.92</span> <span class="p">},</span>
+    <span class="k">"patterns"</span><span class="p">:</span> <span class="p">{</span>
+      <span class="k">"sentence_length"</span><span class="p">:</span> <span class="p">{</span> <span class="k">"mean"</span><span class="p">:</span> <span class="v">9.4</span><span class="p">,</span> <span class="k">"stddev"</span><span class="p">:</span> <span class="v">4.1</span> <span class="p">},</span>
+      <span class="k">"emoji_usage"</span><span class="p">:</span> <span class="p">{</span> <span class="k">"frequency"</span><span class="p">:</span> <span class="v">"none"</span><span class="p">,</span>
+        <span class="k">"top_emojis"</span><span class="p">:</span> <span class="p">[]</span> <span class="p">},</span>
+      <span class="k">"punctuation"</span><span class="p">:</span> <span class="p">{</span> <span class="k">"exclamation_frequency"</span><span class="p">:</span> <span class="v">0.02</span><span class="p">,</span>
+        <span class="k">"question_frequency"</span><span class="p">:</span> <span class="v">0.08</span><span class="p">,</span>
+        <span class="k">"ellipsis_usage"</span><span class="p">:</span> <span class="v">"none"</span> <span class="p">}</span> <span class="p">},</span>
+    <span class="k">"domains"</span><span class="p">:</span> <span class="p">[],</span>
+    <span class="k">"values"</span><span class="p">:</span> <span class="p">[{</span> <span class="k">"name"</span><span class="p">:</span> <span class="v">"candor"</span><span class="p">,</span> <span class="k">"sentiment"</span><span class="p">:</span> <span class="v">"positive"</span><span class="p">,</span>
+      <span class="k">"confidence"</span><span class="p">:</span> <span class="v">0.91</span> <span class="p">},</span> <span class="p">{</span> <span class="k">"name"</span><span class="p">:</span> <span class="v">"brevity"</span><span class="p">,</span>
+      <span class="k">"sentiment"</span><span class="p">:</span> <span class="v">"positive"</span><span class="p">,</span> <span class="k">"confidence"</span><span class="p">:</span> <span class="v">0.88</span> <span class="p">}],</span>
+    <span class="k">"knowledge"</span><span class="p">:</span> <span class="p">{</span> <span class="k">"frequent_terms"</span><span class="p">:</span> <span class="p">[],</span>
+      <span class="k">"topics"</span><span class="p">:</span> <span class="p">{</span> <span class="k">"primary"</span><span class="p">:</span> <span class="p">[</span><span class="v">"infrastructure"</span><span class="p">]</span> <span class="p">}</span> <span class="p">}</span>
+  <span class="p">}</span>
+<span class="p">}</span></pre>
+    </figure>
+  </section>
+
+  <!-- §1 why -->
+  <section id="why" class="section scroll-reveal">
+    <div class="margin-note mono">§1 · why</div>
+    <h2>Models generate beige.</h2>
+    <p>Prompting for a persona every time doesn't scale and doesn't travel — what works
+      on one model drifts on another. A <code class="mono">.idiomark</code> file is a durable,
+      versioned, portable personality profile that <em>any</em> system can consume.
+      One file. Every model. Still you.</p>
+  </section>
+
+  <!-- §2 format -->
+  <section id="format" class="section scroll-reveal">
+    <div class="margin-note mono">§2 · format</div>
+    <h2>Write it once. Carry it everywhere.</h2>
+    <ol class="steps">
+      <li>
+        <span class="step-no mono">01</span>
+        <h3>Describe</h3>
+        <p>Capture voice, tone, writing patterns, values and cognitive style in plain,
+          human-readable JSON. No lock-in, no black box.</p>
+      </li>
+      <li>
+        <span class="step-no mono">02</span>
+        <h3>Validate</h3>
+        <p>The loader and validator check your profile against the stable v1 schema —
+          v2 features ship experimentally alongside, never breaking readers.</p>
+      </li>
+      <li>
+        <span class="step-no mono">03</span>
+        <h3>Apply</h3>
+        <p>Hand the file to any consumer — SDK, CLI, MCP server, inference layer —
+          and responses come back sounding like the person it describes.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- §3 packages -->
+  <section id="packages" class="section scroll-reveal">
+    <div class="margin-note mono">§3 · packages</div>
+    <h2>The toolkit.</h2>
+    <ul class="pkg-table">
+      <li><a href="https://github.com/idiomark/idiomark/tree/main/packages/core">
+        <span class="mono pkg-idx">01</span>
+        <span class="mono pkg-name">@idiomark/core</span>
+        <span class="pkg-desc">Schema, loader, reader, validator, generator</span>
+        <span class="mono pkg-arrow">↗</span></a></li>
+      <li><a href="https://github.com/idiomark/idiomark/tree/main/packages/sdk">
+        <span class="mono pkg-idx">02</span>
+        <span class="mono pkg-name">@idiomark/sdk</span>
+        <span class="pkg-desc">High-level API for consuming profiles</span>
+        <span class="mono pkg-arrow">↗</span></a></li>
+      <li><a href="https://github.com/idiomark/idiomark/tree/main/packages/cli">
+        <span class="mono pkg-idx">03</span>
+        <span class="mono pkg-name">@idiomark/cli</span>
+        <span class="pkg-desc"><code class="mono">idiomark</code> command-line tool</span>
+        <span class="mono pkg-arrow">↗</span></a></li>
+      <li><a href="https://github.com/idiomark/idiomark/tree/main/packages/inference">
+        <span class="mono pkg-idx">04</span>
+        <span class="mono pkg-name">@idiomark/inference</span>
+        <span class="pkg-desc">Apply a profile to AI responses</span>
+        <span class="mono pkg-arrow">↗</span></a></li>
+      <li><a href="https://github.com/idiomark/idiomark/tree/main/packages/mcp">
+        <span class="mono pkg-idx">05</span>
+        <span class="mono pkg-name">@idiomark/mcp</span>
+        <span class="pkg-desc">MCP server exposing profiles to agents</span>
+        <span class="mono pkg-arrow">↗</span></a></li>
+      <li><a href="https://github.com/idiomark/idiomark/tree/main/packages/projectors">
+        <span class="mono pkg-idx">06</span>
+        <span class="mono pkg-name">@idiomark/projectors</span>
+        <span class="pkg-desc">Project a profile onto tasks</span>
+        <span class="mono pkg-arrow">↗</span></a></li>
+    </ul>
+  </section>
+
+  <!-- §4 spec -->
+  <section id="spec" class="section scroll-reveal">
+    <div class="margin-note mono">§4 · spec</div>
+    <h2>Open, versioned, pre-1.0.</h2>
+    <p>MIT licensed. The stable core schema lives in <a href="https://github.com/idiomark/idiomark/tree/main/spec/v1"><code class="mono">spec/v1</code></a>;
+      draft v2 — Big Five, linguistic markers, cognitive patterns — develops openly in
+      <a href="https://github.com/idiomark/idiomark/tree/main/spec/v2"><code class="mono">spec/v2</code></a>.
+      Breaking changes are possible before v1 is locked.</p>
+    <div class="status-row">
+      <span class="chip chip-stable mono">v1 · stable</span>
+      <span class="chip chip-draft mono">v2 · draft</span>
+      <span class="chip chip-license mono">MIT</span>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-colophon">
+    <img src="assets/idiomark-mark-reverse.svg" alt="Idiomark mark" width="64" height="64">
+    <div>
+      <p class="colophon-title">Idiomark</p>
+      <p class="colophon-sub mono">The personality format for AI</p>
+    </div>
+  </div>
+  <div class="footer-meta mono">
+    <span><a href="https://idiomark.org">idiomark.org</a></span>
+    <span><a href="https://docs.idiomark.org">docs.idiomark.org</a></span>
+    <span><a href="https://github.com/idiomark">github.com/idiomark</a></span>
+    <span class="colophon-note">Set in EB Garamond &amp; IBM Plex Mono · MIT · © 2026</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var els = document.querySelectorAll('.scroll-reveal');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('in-view'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+
 </body>
 </html>
